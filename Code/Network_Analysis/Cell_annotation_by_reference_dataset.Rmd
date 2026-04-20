@@ -7,11 +7,16 @@ output: html_notebook
 library(Seurat)
 library(ggplot2)
 
+
 # set path
-labeled_counts_path <- "../../OriginalData/GSE216542_RNA_Counts_Final.rds"  
-labeled_meta_path <- "../../OriginalData/GSE216542_RNA_Metadata_Final.txt" 
-unlabeled_counts_path <- "../../OriginalData/seurat.integrated.5Ht_6Ho.counts.csv"
-unlabeled_meta_path <- "../../OriginalData/seurat.integrated.5Ht_6Ho.metadata.csv" 
+base.dir="C:/Users/emtgk/OneDrive/Documents/GitHub/P4HA1-KO-Mammary-Gene-Networks/Data"
+data.dir<-file.path(base.dir, "Data")
+
+#read.csv(file.path(data.dir, "OriginalData_New", "meta_data.csv"))
+labeled_counts_path <- file.path(data.dir, "GSE216542_ATAC_Counts_Final.rds", "GSE216542_ATAC_Counts_Final.rds")  
+labeled_meta_path <- read.csv(file.path(data.dir,"GSE216542_ATAC_Metadata_Final", "GSE216542_ATAC_Metadata_Final.csv")) 
+unlabeled_counts_path <- read.csv(file.path(data.dir, "seurat.integrated.5Ht_6Ho.counts.csv"))
+unlabeled_meta_path <- read.csv(file.path(data.dir, "seurat.integrated.5Ht_6Ho.metadata.csv"))
 
 # read labeled data
 labeled_counts <- readRDS(labeled_counts_path)
